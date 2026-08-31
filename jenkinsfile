@@ -1,0 +1,47 @@
+pipeline
+{
+    agent any
+    
+    stages
+    {
+        stage("Clone a GitHub Repository")
+        {
+            steps
+            {
+                git url : 'https://github.com/rajalakshmikkdi-creator/saucedemoendflow.git', branch : 'master'
+            }
+            
+        }
+        stage("Install Library")
+        {
+            steps
+            {
+                bat "call npm ci"
+            }
+        }
+        stage("Install Playwright")
+        {
+            steps
+            {
+                bat "call npm install playwright"
+            }
+        }
+        stage("Execute Test Cases")
+        {
+            steps
+            {
+                bat "call npx playwright test"
+            }
+        }
+       stage('Generate allure reports')
+{
+    steps
+    {
+        allure([
+            results: [[path : 'allure-results']],
+            reportBuildPolicy: 'ALWAYS'
+        ]) 
+    }   
+    }
+}
+}
